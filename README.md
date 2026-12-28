@@ -30,6 +30,7 @@ In Schedule I, every counteroffer is a guess, and every deal means a phone call,
 - **Deals book themselves.** Accepted deals are scheduled in the time window you pick. Too close to the cutoff? HighBaller moves the deal to the next window.
 - **Handovers in one step.** HighBaller picks the right jars and baggies from your inventory and completes the deal. If nothing fits, you get the normal handover screen.
 - **Price your products properly.** The Products app gets a Sales Information panel with potential customers, average order, per-unit price and appeal. Price optimisation adds the optimal price, the expected revenue and the units you'll need.
+- **Settings in your phone.** Install the optional [Mods App](https://github.com/k073l/s1-modsapp) to change every HighBaller setting in game. Changes apply without a restart.
 
 ## In your phone
 
@@ -73,6 +74,7 @@ Switching Steam branches? With both DLLs in `Mods`, there's nothing to change.
 |---|---|---|
 | `MinSuccessProbability` | `0.98` | Lowest acceptance chance the optimiser will settle for |
 | `AutoCounterOfferEnabled` | `false` | Send the optimised counteroffer automatically |
+| `AlwaysAcceptCounterOffersEnabled` | `false` | Cheat: customers accept every counteroffer, whatever the price or quantity |
 | `IncreaseQuantityEnabled` | `false` | Raise the quantity while the best price keeps going up, up to the customer's maximum spend |
 | `RoundQuantityToNearest5` | `false` | Round the quantity to a multiple of 5 (at least 5). If that would drop below `MinSuccessProbability`, the original quantity is kept |
 | `CounterOfferDarkModeEnabled` | `true` | Dark background for the counteroffer readout |
