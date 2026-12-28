@@ -30,7 +30,7 @@ In Schedule I, every counteroffer is a guess, and every deal means a phone call,
 - **Deals book themselves.** Accepted deals are scheduled in the time window you pick. Too close to the cutoff? HighBaller moves the deal to the next window.
 - **Handovers in one step.** HighBaller picks the right jars and baggies from your inventory and completes the deal. If nothing fits, you get the normal handover screen.
 - **Price your products properly.** The Products app gets a Sales Information panel with potential customers, average order, per-unit price and appeal. Price optimisation adds the optimal price, the expected revenue and the units you'll need.
-- **Settings in your phone.** Install the optional [Mods App](https://github.com/k073l/s1-modsapp) to change every HighBaller setting in game. Changes apply without a restart.
+- **Works with Mods App (optional).** HighBaller doesn't add a phone app of its own. If you also install [Mods App](https://github.com/k073l/s1-modsapp), a separate mod by k0Mods, you can change HighBaller's settings from your phone.
 
 ## In your phone
 
@@ -61,9 +61,9 @@ Switching Steam branches? With both DLLs in `Mods`, there's nothing to change.
 
 ## Settings
 
-**In your phone:** install [Mods App](https://github.com/k073l/s1-modsapp) and [S1API](https://github.com/ifBars/S1API/releases/latest) 3.3.0 or later, open **Mods** on your phone and pick HighBaller. Press **Apply Changes** and your changes work right away, without a restart. Both are optional: HighBaller works without them.
+**With Mods App (optional):** [Mods App](https://github.com/k073l/s1-modsapp) is a separate mod that adds a settings app to your phone. It isn't included with HighBaller, and HighBaller works fully without it. To use it, install Mods App and [S1API](https://github.com/ifBars/S1API/releases/latest) 3.3.0 or later, which it needs. Then open **Mods** on your phone, pick HighBaller and press **Apply Changes**. Changes work right away, without a restart.
 
-**In the settings file:** open `UserData\MelonPreferences.cfg` after the first launch and change the values under the `[HighBaller_IL2CPP...]` sections (the Mono build uses them too). **Close the game first:** MelonLoader rewrites this file when the game exits, and your edits are lost.
+**In the settings file (no extra mods needed):** open `UserData\MelonPreferences.cfg` after the first launch and change the values under the `[HighBaller_IL2CPP...]` sections (the Mono build uses them too). **Close the game first:** MelonLoader rewrites this file when the game exits, and your edits are lost.
 
 <details>
 <summary><b>All settings</b></summary>
@@ -155,7 +155,7 @@ Updated for **Schedule I 0.4.9**, which added localization and changed how the g
 - **Counteroffer odds work again.** HighBaller read the quantity from an on-screen label that the game replaced, so the readout threw errors. It now reads the quantity directly, whatever language the game is in.
 
 **New**
-- **Change settings in your phone.** HighBaller works with [Mods App](https://github.com/k073l/s1-modsapp): every setting is listed under HighBaller on both branches, with clearer names and descriptions. Turning price optimisation on or off updates an open Sales Information panel.
+- **Mods App support (optional).** If you have [Mods App](https://github.com/k073l/s1-modsapp), a separate mod, every setting is now listed under HighBaller on both branches, with clearer names and descriptions. Turning price optimisation on or off updates an open Sales Information panel.
 
 ## What's changed in 2.7.12
 
