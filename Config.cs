@@ -58,48 +58,57 @@ public static class Config
 
     private static FieldInfo _allField;
 
+    // Mod managers such as ModsApp match a category to its mod by name, so every category title starts
+    // with this build's melon name ("HighBaller (Mono)" on the alternate branch). The identifiers and
+    // the HighBaller_IL2CPP prefix are what the settings file uses on both builds: don't rename them.
+    private static MelonPreferences_Category CreateCategory(string identifier, string title)
+    {
+        return MelonPreferences.CreateCategory(identifier, Main.MelonName + ": " + title);
+    }
+
     public static void Initialize()
     {
-        _dealOptimizerCategory = MelonPreferences.CreateCategory("HighBaller_IL2CPP", "High Baller");
+        _dealOptimizerCategory = CreateCategory("HighBaller_IL2CPP", "Pricing");
         MinSuccessProbability = _dealOptimizerCategory.CreateEntry("MinSuccessProbability", 0.98f,
-            "Minimum Success Probability", "The minimum probability of success required for a deal [0.00, 0.99]",
+            "Minimum success chance",
+            "Lowest acceptance chance a suggested or automatic counteroffer may have (0.98 = 98%).",
             validator: new ValueRange<float>(0f, 0.99f));
         PriceOptimizationEnabled = _dealOptimizerCategory.CreateEntry("PriceOptimizationEnabled", false,
-            "Price Optimization Enabled", "Whether to enable price optimization");
+            "Price optimisation",
+            "Adds the best price, expected revenue and units needed to Sales Information in the Products app.");
         CounterOfferDarkModeEnabled = _dealOptimizerCategory.CreateEntry("CounterOfferDarkModeEnabled", true,
-            "Counter Offer Dark Mode", "Whether to enable counter offer dark mode");
+            "Dark counteroffer readout", "Dark background for the odds shown on the counteroffer screen.");
 
-        _dealOptimizerCategoryAutomation =
-            MelonPreferences.CreateCategory("HighBaller_IL2CPP_Automation", "High Baller Automation");
+        _dealOptimizerCategoryAutomation = CreateCategory("HighBaller_IL2CPP_Automation", "Automation");
         AutoCounterOfferEnabled = _dealOptimizerCategoryAutomation.CreateEntry("AutoCounterOfferEnabled", false,
-            "Enable Auto Counter Offer", "Whether to enable auto counter offer");
+            "Auto counteroffer", "Sends the best counteroffer as soon as a customer messages you.");
         AutoContractAcceptedEnabled = _dealOptimizerCategoryAutomation.CreateEntry("AutoContractAcceptedEnabled", false,
-            "Enable Auto Deal Scheduling", "Whether to enable auto deal scheduling");
+            "Auto schedule deals", "Books accepted deals in the time window below.");
         AutoContractAcceptedWindow = _dealOptimizerCategoryAutomation.CreateEntry("AutoDealWindow",
             DealWindow.LateNight,
-            "Auto Deal Time Window",
-            "The window to auto accept deal. Current falls back to the next window once the current one is too close to its cutoff.",
+            "Deal time window",
+            "Current uses the window you're in, or the next one if it's too close to its cutoff.",
             oldIdentifier: "AutoContractAcceptedWindow");
         AlwaysAcceptCounterOffersEnabled = _dealOptimizerCategoryAutomation.CreateEntry(
-            "AlwaysAcceptCounterOffersEnabled", false, "Always Accept Counter Offers",
-            "Force every customer counter-offer evaluation to succeed (regardless of price/quantity).");
+            "AlwaysAcceptCounterOffersEnabled", false, "Always accept counteroffers",
+            "Cheat: customers accept every counteroffer, whatever the price or quantity.");
         IncreaseQuantityEnabled = _dealOptimizerCategoryAutomation.CreateEntry("IncreaseQuantityEnabled", false,
-            "Increase Quantity till max spend",
-            "If enabled, the quantity will be increased until the max spend is reached");
+            "Raise quantity",
+            "Raises the counteroffer quantity while the best price keeps going up, to the customer's maximum spend.");
         RoundQuantityToNearest5 = _dealOptimizerCategoryAutomation.CreateEntry("RoundQuantityToNearest5", false,
-            "Round quantity to nearest 5",
-            "If enabled, suggested/auto counter-offer quantities are rounded to the nearest multiple of 5 (minimum 5) and re-priced");
+            "Round quantity to 5",
+            "Rounds the counteroffer quantity to a multiple of 5, if the odds stay above your minimum.");
         AutoHandoverEnabled = _dealOptimizerCategoryAutomation.CreateEntry("AutoHandoverEnabled", false,
-            "Enable automatic handovers", "Whether to enable automatic handover");
+            "Auto handover", "Picks the packages from your inventory and completes the deal for you.");
 
-        _dealOptimizerCategoryFeatures = MelonPreferences.CreateCategory("HighBaller_IL2CPP_Features");
+        _dealOptimizerCategoryFeatures = CreateCategory("HighBaller_IL2CPP_Features", "Advanced");
         DelayAutoResponseDuringSave = _dealOptimizerCategoryFeatures.CreateEntry("DelayAutoResponseDuringSave", true,
-            "Don't send auto responses during save", "Whether to delay auto response during save");
-        DebugModeEnabled = _dealOptimizerCategoryFeatures.CreateEntry("DebugModeEnabled", false, "Debug Mode Enabled",
-            "Enables a lot of logging in the console if needed");
+            "Wait while loading", "Holds automatic actions until the game has finished loading.");
+        DebugModeEnabled = _dealOptimizerCategoryFeatures.CreateEntry("DebugModeEnabled", false, "Debug logging",
+            "Writes detailed lines to the log. Turn it on before reporting a bug.");
         _customNpcHandling = _dealOptimizerCategoryFeatures.CreateEntry("S1APINPCHandling", S1APINPCHandling.Include,
-            "S1API Custom NPC Handling",
-            "NoAutomation allows orders but skips auto counter-offer/scheduling/handover. Exclude skips all mod features for custom NPCs.",
+            "Custom NPCs (S1API)",
+            "Include: treat them like other customers. NoAutomation: no automatic actions. Exclude: ignore them.",
             oldIdentifier: "CustomNPCHandling");
     }
 

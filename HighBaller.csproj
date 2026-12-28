@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <!--
-      Stable build for Schedule I 0.4.7f12.
+      Stable build for Schedule I 0.4.9.
       References come from the local game install (MelonLoader-generated Il2Cpp
       assemblies) instead of third-party RefGen NuGet packages. No post-build
       script runs; deploy by copying the DLL into the game's Mods folder.
@@ -11,7 +11,7 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
         <RootNamespace>HighBaller</RootNamespace>
-        <Version>2.7.12</Version>
+        <Version>2.7.13</Version>
         <Authors>xyrilyn, zocke18r, SFox, Virtunerd, k0Mods</Authors>
         <Description>Deal optimizer, auto counter offer, auto deal completion</Description>
         <Configurations>IL2CPP;Mono</Configurations>

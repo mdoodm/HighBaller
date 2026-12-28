@@ -75,7 +75,7 @@ public static class DealAutoScheduler
             if (!(customer.customerData != null))
             {
                 var resolvedNpc = customer.NPC;
-                npcName = (resolvedNpc != null ? resolvedNpc.FullName : null) ?? "unknown";
+                npcName = (resolvedNpc != null ? resolvedNpc.LongDisplayName : null) ?? "unknown";
             }
             else
             {
@@ -102,28 +102,22 @@ public static class DealAutoScheduler
 
         if (windowOption == DealWindow.Current) windowOption = ResolveCurrentWindowOption();
         EDealWindow window;
-        string windowName;
         switch (windowOption)
         {
             case DealWindow.Morning:
                 window = EDealWindow.Morning;
-                windowName = "Morning";
                 break;
             case DealWindow.Afternoon:
                 window = EDealWindow.Afternoon;
-                windowName = "Afternoon";
                 break;
             case DealWindow.Night:
                 window = EDealWindow.Night;
-                windowName = "Night";
                 break;
             case DealWindow.LateNight:
                 window = EDealWindow.LateNight;
-                windowName = "Late Night";
                 break;
             default:
                 window = EDealWindow.LateNight;
-                windowName = "Late Night";
                 Main.Log(
                     "AutoContractAcceptedWindow is not correctly set!\n" +
                     "Defaulting to Late Night \n" +
@@ -133,7 +127,9 @@ public static class DealAutoScheduler
                 break;
         }
 
-        customer.NPC.MSGConversation.SendMessage(new Message(windowName, Message.ESenderType.Player, true));
+        // Same localized reply the game sends when the player picks a window.
+        customer.NPC.MSGConversation.SendMessage(new Message(new ResolvableText(Arg.DealWindow.Create(window)),
+            Message.ESenderType.Player));
         customer.NPC.MSGConversation.ClearResponses(true);
         new DelayedScheduler(customer, window).Start();
     }

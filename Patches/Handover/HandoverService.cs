@@ -48,7 +48,7 @@ public static class HandoverService
             return true;
         }
 
-        Main.Log("Customer: " + (customer.NPC != null ? customer.NPC.FullName : "unknown"));
+        Main.Log("Customer: " + (customer.NPC != null ? customer.NPC.LongDisplayName : "unknown"));
         var contractEntry = customer.CurrentContract.ProductList.entries[0];
         var productID = contractEntry.ProductID;
         var quantity = contractEntry.Quantity;

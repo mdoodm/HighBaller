@@ -19,7 +19,7 @@ public static class ContactsDetailPanelOpenPatch
     {
         if (npc == null) return;
         Main.Log(
-            $"RelationCircle: {npc.ID}, Name: {npc.FullName}, RelationDelta: {npc.RelationData.RelationDelta}, Unlocked: {npc.RelationData.Unlocked}");
+            $"RelationCircle: {npc.ID}, Name: {npc.LongDisplayName}, RelationDelta: {npc.RelationData.RelationDelta}, Unlocked: {npc.RelationData.Unlocked}");
         var customerFromNpc = CustomerHelper.GetCustomerFromNpc(npc);
         if (customerFromNpc == null)
         {

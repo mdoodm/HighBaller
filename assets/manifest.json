@@ -1,6 +1,6 @@
 {
     "name": "HighBaller",
-    "version_number": "2.7.12",
+    "version_number": "2.7.13",
     "website_url": "",
     "description": "Deal optimizer, auto counter offer, auto deal completion",
     "dependencies": [

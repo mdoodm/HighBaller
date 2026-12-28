@@ -40,11 +40,11 @@ internal static class CustomerInfoFormatter
         NPCRelationData relationData, EDay currentDay)
     {
         var html = new StringBuilder();
-        html.Append("<section>Customer Details</section>\n<label>Name:</label> <value>").Append(customer.NPC.FullName)
+        html.Append("<section>Customer Details</section>\n<label>Name:</label> <value>").Append(customer.NPC.LongDisplayName)
             .Append("</value>\n");
         if (customer.AssignedDealer != null)
-            html.Append("<label>Assigned Dealer:</label> <value>").Append(customer.AssignedDealer.FirstName).Append(' ')
-                .Append(customer.AssignedDealer.LastName).Append("</value>\n");
+            html.Append("<label>Assigned Dealer:</label> <value>").Append(customer.AssignedDealer.LongDisplayName)
+                .Append("</value>\n");
 
 #if MONO
         var rawOrderDays = new List<EDay>();

@@ -13,8 +13,8 @@ using Il2CppScheduleOne.Product;
 using Il2CppScheduleOne.UI.Phone.Messages;
 #endif
 
-[assembly: MelonInfo(typeof(HighBaller.Main), HighBaller.Main.MelonName, "2.7.12", "xyrilyn, zocke18r, SFox & Virtunerd")]
-[assembly: MelonAdditionalCredits("Original Deal Optimizer by xyrilyn; 0.4.7f6 compat by k0Mods; 0.4.7f12 update")]
+[assembly: MelonInfo(typeof(HighBaller.Main), HighBaller.Main.MelonName, "2.7.13", "xyrilyn, zocke18r, SFox & Virtunerd")]
+[assembly: MelonAdditionalCredits("Original Deal Optimizer by xyrilyn; 0.4.7f6 compat by k0Mods; 0.4.7f12 and 0.4.9 updates")]
 [assembly: MelonGame("TVGS", "Schedule I")]
 
 // Both DLLs can sit in Mods together: each build has its own melon name (identical names made
@@ -65,6 +65,8 @@ public class Main : MelonMod
     {
         UIHandler = new UIHandler();
         Config.Initialize();
+        // Settings can change mid-game (for example from ModsApp). Everything else reads its setting when used.
+        Config.PriceOptimizationEnabled.OnEntryValueChanged.Subscribe((_, _) => UIHandler.RefreshSalesInfoPanel());
         HarmonyInstance.PatchAll(typeof(Main).Assembly);
         Log("Initialized HighBaller Fixed v" + Info.Version, false, false, true);
         Log(

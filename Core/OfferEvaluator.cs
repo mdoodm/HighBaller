@@ -24,7 +24,7 @@ public static class OfferEvaluator
     {
         var instance = MessagesApp.Instance;
         if (instance == null || instance.currentConversation == null || instance.CounterofferInterface == null ||
-            instance.CounterofferInterface.ProductLabel == null || instance.CounterofferInterface.PriceSelector == null)
+            instance.CounterofferInterface.PriceSelector == null)
         {
             Main.Log("Counter-offer data could not be read because the UI state is incomplete.", false, true);
             return null;
@@ -48,13 +48,11 @@ public static class OfferEvaluator
             return null;
         }
 
-        var quantityParts =
-            (instance.CounterofferInterface.ProductLabel.text ?? string.Empty).Split(['x'],
-                StringSplitOptions.RemoveEmptyEntries);
-        if (quantityParts.Length == 0 || !int.TryParse(quantityParts[0].Trim(), NumberStyles.Integer,
-                CultureInfo.InvariantCulture, out var parsedQuantity) ||
-            parsedQuantity <= 0) parsedQuantity = contractEntry.Quantity;
-        if (parsedQuantity <= 0)
+        // Read the quantity itself, not the product label: since 0.4.9 the label is localized and
+        // some languages put the quantity after the product name.
+        var quantity = instance.CounterofferInterface.quantity;
+        if (quantity <= 0) quantity = contractEntry.Quantity;
+        if (quantity <= 0)
         {
             Main.Log("Counter-offer data could not be read because the quantity is invalid.", false, true);
             return null;
@@ -66,7 +64,7 @@ public static class OfferEvaluator
         if (string.IsNullOrWhiteSpace(priceText) ||
             float.TryParse(priceText, NumberStyles.Float, CultureInfo.CurrentCulture, out parsedPrice) ||
             float.TryParse(priceText, NumberStyles.Float, CultureInfo.InvariantCulture, out parsedPrice))
-            return new OfferData(customerFromMessagesApp, product, parsedQuantity, parsedPrice);
+            return new OfferData(customerFromMessagesApp, product, quantity, parsedPrice);
         Main.Log("Counter-offer data could not be read because the entered price is invalid.", false, true);
         return null;
     }

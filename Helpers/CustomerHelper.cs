@@ -38,7 +38,7 @@ public static class CustomerHelper
             if (knownCustomer.NPC.MSGConversation == conversation ||
                 !string.IsNullOrWhiteSpace(contactName) &&
                 (
-                    string.Equals(knownCustomer.NPC.FullName, contactName, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(knownCustomer.NPC.LongDisplayName, contactName, StringComparison.OrdinalIgnoreCase) ||
                     (
                         knownCustomer.customerData != null &&
                         string.Equals(knownCustomer.customerData.name, contactName, StringComparison.OrdinalIgnoreCase)
@@ -148,14 +148,14 @@ public static class CustomerHelper
                                              knownCustomer.NPC != null &&
                                              (
                                                  knownCustomer.NPC.Equals(npc) ||
-                                                 string.Equals(knownCustomer.NPC.FullName,
-                                                     npc.FullName,
+                                                 string.Equals(knownCustomer.NPC.LongDisplayName,
+                                                     npc.LongDisplayName,
                                                      StringComparison.OrdinalIgnoreCase)
                                              )
                      ))
             return knownCustomer;
 
-        Main.Log("Could not resolve customer from NPC: " + npc.FullName, false, true);
+        Main.Log("Could not resolve customer from NPC: " + npc.LongDisplayName, false, true);
         return null;
     }
 
@@ -228,7 +228,7 @@ public static class CustomerHelper
                     return;
                 }
 
-                Main.Log("Adding custom NPC with missing customerData: " + (customer.NPC.FullName ?? "unknown"));
+                Main.Log("Adding custom NPC with missing customerData: " + (customer.NPC.LongDisplayName ?? "unknown"));
             }
 
             if (!customers.Any(existing => existing == customer ||

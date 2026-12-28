@@ -106,6 +106,11 @@ public class UIHandler
         _salesPanel.Content = _salesInfoFormatter.FormatSalesInfo(entry, overridePrice);
     }
 
+    internal void RefreshSalesInfoPanel()
+    {
+        if (_salesPanel.IsVisible && SelectedProduct != null) UpdateSalesInfoPanel(SelectedProduct);
+    }
+
     public void UpdateContactInfoPanel(Customer customer)
     {
         if (customer == null)

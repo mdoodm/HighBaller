@@ -7,7 +7,7 @@ Every counteroffer priced to land, every deal booked and handed over for you. On
 </p>
 
 <p align="center">
-<img alt="Schedule I 0.4.7f12" src="https://img.shields.io/badge/Schedule%20I-0.4.7f12-e9e6df?labelColor=1a1e28">
+<img alt="Schedule I 0.4.9" src="https://img.shields.io/badge/Schedule%20I-0.4.9-e9e6df?labelColor=1a1e28">
 <img alt="IL2CPP and Mono builds" src="https://img.shields.io/badge/builds-IL2CPP%20%2B%20Mono-e9e6df?labelColor=1a1e28">
 <img alt="Only you install it" src="https://img.shields.io/badge/installed%20by-you%20only-e9e6df?labelColor=1a1e28">
 <img alt="MelonLoader 0.7" src="https://img.shields.io/badge/MelonLoader-0.7.x-e9e6df?labelColor=1a1e28">
@@ -41,7 +41,7 @@ In Schedule I, every counteroffer is a guess, and every deal means a phone call,
 
 ## Install
 
-You need **Schedule I 0.4.7f12**, on either Steam branch.
+You need **Schedule I 0.4.9**, on either Steam branch. Still on 0.4.7f12? Use [2.7.12](https://github.com/mdoodm/HighBaller/releases/tag/v2.7.12).
 
 1. Install <a href="https://github.com/LavaGang/MelonLoader/releases/latest"><b>MelonLoader v0.7.x</b></a> into the game folder. Run the game once so it can set up, then exit.
 2. Download the DLL for your branch from the [latest release](https://github.com/mdoodm/HighBaller/releases/latest) and put it in `Schedule I\Mods\`:
@@ -60,7 +60,9 @@ Switching Steam branches? With both DLLs in `Mods`, there's nothing to change.
 
 ## Settings
 
-Open `UserData\MelonPreferences.cfg` after the first launch and change the values under the `[HighBaller_IL2CPP...]` sections (the Mono build uses them too). **Close the game first:** MelonLoader rewrites this file when the game exits, and your edits are lost.
+**In your phone:** install [Mods App](https://github.com/k073l/s1-modsapp) and [S1API](https://github.com/ifBars/S1API/releases/latest) 3.3.0 or later, open **Mods** on your phone and pick HighBaller. Press **Apply Changes** and your changes work right away, without a restart. Both are optional: HighBaller works without them.
+
+**In the settings file:** open `UserData\MelonPreferences.cfg` after the first launch and change the values under the `[HighBaller_IL2CPP...]` sections (the Mono build uses them too). **Close the game first:** MelonLoader rewrites this file when the game exits, and your edits are lost.
 
 <details>
 <summary><b>All settings</b></summary>
@@ -82,7 +84,7 @@ Open `UserData\MelonPreferences.cfg` after the first launch and change the value
 | `AutoContractAcceptedEnabled` | `false` | Schedule accepted deals automatically |
 | `AutoDealWindow` | `LateNight` | Time window for auto scheduling. `Current` moves to the next window once the current one is too close to its cutoff |
 | `AutoHandoverEnabled` | `false` | Pick packages and complete handovers automatically |
-| `DelayAutoResponseDuringSave` | `true` | Wait for a save to finish before automatic actions |
+| `DelayAutoResponseDuringSave` | `true` | Wait until the game has finished loading before automatic actions |
 
 **Products**
 
@@ -142,6 +144,17 @@ HighBaller is built on the work of these people. Their code is still part of thi
 
 The full history from xyrilyn's first commit is kept in this repository. This update was made with AI assistance.
 
+## What's changed in 2.7.13
+
+Updated for **Schedule I 0.4.9**, which added localization and changed how the game stores names and messages. On 0.4.9, 2.7.12 had these problems:
+
+- **Contact Information works again.** Selecting a contact threw an error, because the game removed the name property HighBaller used.
+- **Auto scheduling works again.** The game changed how messages are created, which broke the reply that picks a deal window. The reply now also appears in your game language.
+- **Counteroffer odds work again.** HighBaller read the quantity from an on-screen label that the game replaced, so the readout threw errors. It now reads the quantity directly, whatever language the game is in.
+
+**New**
+- **Change settings in your phone.** HighBaller works with [Mods App](https://github.com/k073l/s1-modsapp): every setting is listed under HighBaller on both branches, with clearer names and descriptions. Turning price optimisation on or off updates an open Sales Information panel.
+
 ## What's changed in 2.7.12
 
 This version builds on k0Mods' 2.7.11. What's different:
@@ -165,16 +178,16 @@ This version builds on k0Mods' 2.7.11. What's different:
 
 xyrilyn kept developing [Deal Optimizer](https://github.com/xyrilyn/Deal-Optimizer-Mod) separately after HighBaller split from it in April 2025. The two are now different mods:
 
-| | Deal Optimizer 1.4.0 | HighBaller 2.7.12 |
+| | Deal Optimizer 1.4.0 | HighBaller 2.7.13 |
 |---|---|---|
-| Counteroffer odds and best price | Yes | Yes, with the odds fix above |
+| Counteroffer odds and best price | Yes | Yes, with the odds fix from 2.7.12 |
 | Auto counteroffer, auto scheduling, auto handover | No | Yes |
 | Sales Information and Contact Information panels | No | Yes |
-| Built for | Earlier 0.4.x (hooks the handover screen as it was before 0.4.7f12) | 0.4.7f12 |
+| Built for | Earlier 0.4.x (hooks the handover screen as it was before 0.4.7f12) | 0.4.9 |
 | Code | Separate IL2CPP and Mono copies | One shared codebase |
 
 Fixes made in Deal Optimizer after the split, such as its off-by-one corrections to the optimal price, are not part of HighBaller yet.
 
-Released under the [GNU GPL v3.0](LICENSE), the licence of the original Deal Optimizer. This version was modified from upstream in November 2026, and the commit history records every change. If you redistribute a build, make its source available under the same licence. [MelonLoader](https://github.com/LavaGang/MelonLoader) is licensed under Apache 2.0.
+Released under the [GNU GPL v3.0](LICENSE), the licence of the original Deal Optimizer. This version was modified from upstream in November and December 2026, and the commit history records every change. If you redistribute a build, make its source available under the same licence. [MelonLoader](https://github.com/LavaGang/MelonLoader) is licensed under Apache 2.0.
 
 This mod is not affiliated with or endorsed by TVGS or Unity Technologies.
