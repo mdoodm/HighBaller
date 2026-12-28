@@ -146,6 +146,10 @@ HighBaller is built on the work of these people. Their code is still part of thi
 
 The full history from xyrilyn's first commit is kept in this repository. This update was made with AI assistance.
 
+## What's changed in 2.7.14
+
+- Mdoodm, who maintains this version, is now in the author list shown in the MelonLoader log and mod list apps. The other authors are still listed. Nothing else changed since 2.7.13.
+
 ## What's changed in 2.7.13
 
 Updated for **Schedule I 0.4.9**, which added localization and changed how the game stores names and messages. On 0.4.9, 2.7.12 had these problems:
@@ -180,7 +184,7 @@ This version builds on k0Mods' 2.7.11. What's different:
 
 xyrilyn kept developing [Deal Optimizer](https://github.com/xyrilyn/Deal-Optimizer-Mod) separately after HighBaller split from it in April 2025. The two are now different mods:
 
-| | Deal Optimizer 1.4.0 | HighBaller 2.7.13 |
+| | Deal Optimizer 1.4.0 | HighBaller 2.7.14 |
 |---|---|---|
 | Counteroffer odds and best price | Yes | Yes, with the odds fix from 2.7.12 |
 | Auto counteroffer, auto scheduling, auto handover | No | Yes |

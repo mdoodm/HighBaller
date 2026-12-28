@@ -11,8 +11,8 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
         <RootNamespace>HighBaller</RootNamespace>
-        <Version>2.7.13</Version>
-        <Authors>xyrilyn, zocke18r, SFox, Virtunerd, k0Mods</Authors>
+        <Version>2.7.14</Version>
+        <Authors>Mdoodm, xyrilyn, zocke18r, SFox, Virtunerd, k0Mods</Authors>
         <Description>Deal optimizer, auto counter offer, auto deal completion</Description>
         <Configurations>IL2CPP;Mono</Configurations>
         <Configuration Condition="'$(Configuration)' == ''">IL2CPP</Configuration>

@@ -13,7 +13,7 @@ using Il2CppScheduleOne.Product;
 using Il2CppScheduleOne.UI.Phone.Messages;
 #endif
 
-[assembly: MelonInfo(typeof(HighBaller.Main), HighBaller.Main.MelonName, "2.7.13", "xyrilyn, zocke18r, SFox & Virtunerd")]
+[assembly: MelonInfo(typeof(HighBaller.Main), HighBaller.Main.MelonName, "2.7.14", "Mdoodm, xyrilyn, zocke18r, SFox & Virtunerd")]
 [assembly: MelonAdditionalCredits("Original Deal Optimizer by xyrilyn; 0.4.7f6 compat by k0Mods; 0.4.7f12 and 0.4.9 updates")]
 [assembly: MelonGame("TVGS", "Schedule I")]
 
